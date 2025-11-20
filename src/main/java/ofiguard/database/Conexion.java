@@ -9,10 +9,10 @@ import java.sql.SQLException;
 public class Conexion {
 
 
-    private final String URL = "jdbc:mysql://localhost:3306/";
-    private final String DB = "ofi3";
-    private final String USER = "root";
-    private final String PASSWORD = "1234";
+    private final String URL = "";
+    private final String DB = "";
+    private final String USER = "";
+    private final String PASSWORD = "";
 
     public Connection cadena;
 

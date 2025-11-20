@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="1336.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ofiguard.Controllers.ServicioController">
+   <children>
+
+
+      <ScrollPane fitToHeight="false" fitToWidth="true" hbarPolicy="NEVER" layoutY="64.0" prefHeight="704.0" prefWidth="1336.0">
+         <content>
+            <VBox prefWidth="1336.0" spacing="20">
+               <padding>
+                  <Insets bottom="40" left="20" right="20" top="20" />
+               </padding>
+
+               <HBox alignment="CENTER_LEFT" spacing="20">
+                  <ImageView fx:id="imagenBoton" fitHeight="36.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/arrow_back_50dp_1F1F1F_FILL0_wght400_GRAD0_opsz48.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets left="60.0" top="40.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <Label style="-fx-font-size: 28; -fx-font-weight: bold;" text="Gestión de Servicios">
+                     <HBox.margin>
+                        <Insets left="-10.0" top="40.0" />
+                     </HBox.margin></Label>
+                  <Button mnemonicParsing="false" onAction="#irNuevoServicio" prefHeight="30.0" prefWidth="179.0" style="-fx-background-color: D4A66A; -fx-font-weight: bold;" text="Agregar Servicio ">
+                     <cursor><Cursor fx:constant="HAND" /></cursor>
+                     <HBox.margin>
+                        <Insets left="30.0" top="40.0" />
+                     </HBox.margin>
+                  </Button>
+               </HBox>
+
+               <HBox alignment="CENTER_LEFT" spacing="12">
+                  <TextField fx:id="campoBusqueda" prefHeight="38.0" prefWidth="232.0" promptText="   Buscar" style="-fx-background-color: #ffffff;" stylesheets="@../css/estilos.css">
+                     <HBox.margin>
+                        <Insets left="60.0" top="10.0" />
+                     </HBox.margin>
+                  </TextField>
+
+                  <ComboBox fx:id="comboBoxEstatusServicio" prefHeight="38.0" prefWidth="215.0" style="-fx-background-color: #ffffff; -fx-border-color: #cccccc; -fx-background-radius: 7; -fx-border-radius: 7;">
+                     <cursor><Cursor fx:constant="HAND" /></cursor>
+                     <HBox.margin>
+                        <Insets left="30.0" top="10.0" />
+                     </HBox.margin>
+                  </ComboBox>
+                  <Pane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="34.0" prefWidth="36.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10;">
+                     <children>
+                        <ImageView fitHeight="26.0" fitWidth="23.0" layoutX="8.0" layoutY="5.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/search_50dp_1F1F1F_FILL0_wght400_GRAD0_opsz48.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                     <HBox.margin>
+                        <Insets left="-315.0" top="10.0" />
+                     </HBox.margin>
+                  </Pane>
+               </HBox>
+
+               <HBox alignment="CENTER" spacing="60.0">
+                  <Pane prefHeight="134.0" prefWidth="200.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10;">
+                     <children>
+                        <Label layoutX="14.0" layoutY="17.0" text="Total de Servicios">
+                           <font>
+                              <Font size="18.0" />
+                           </font></Label>
+                        <Label fx:id="panelTotalServicios" layoutX="38.0" layoutY="50.0" text="0" textFill="#d4a66a">
+                           <font>
+                              <Font size="24.0" />
+                           </font></Label>
+                     </children>
+                  </Pane>
+                  <Pane prefHeight="134.0" prefWidth="200.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10;">
+                     <children>
+                        <Label layoutX="14.0" layoutY="14.0" text="Servicios Activos">
+                           <font>
+                              <Font size="18.0" />
+                           </font></Label>
+                        <Label fx:id="panelServiciosActivos" layoutX="45.0" layoutY="50.0" text="0" textFill="#d4a66a">
+                           <font>
+                              <Font size="24.0" />
+                           </font></Label>
+                     </children>
+                  </Pane>
+                  <Pane prefHeight="134.0" prefWidth="200.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10;">
+                     <children>
+                        <Label layoutX="14.0" layoutY="14.0" text="Guardias Asignados">
+                           <font>
+                              <Font size="18.0" />
+                           </font></Label>
+                        <Label fx:id="panelGuardiasAsignados" layoutX="54.0" layoutY="50.0" text="0" textFill="#d4a66a">
+                           <font>
+                              <Font size="24.0" />
+                           </font></Label>
+                     </children>
+                  </Pane>
+                  <Pane prefHeight="134.0" prefWidth="200.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10;">
+                     <children>
+                        <Label layoutX="14.0" layoutY="14.0" text="Guardias sin Asignar">
+                           <font>
+                              <Font size="18.0" />
+                           </font></Label>
+                        <Label fx:id="panelGuardiasSinAsignar" layoutX="45.0" layoutY="50.0" text="0" textFill="#d4a66a">
+                           <font>
+                              <Font size="24.0" />
+                           </font></Label>
+                     </children>
+                  </Pane>
+                  <VBox.margin>
+                     <Insets top="10.0" />
+                  </VBox.margin>
+               </HBox>
+
+               <GridPane fx:id="gridServicios" alignment="TOP_CENTER" hgap="20" vgap="20">
+                  <padding>
+                     <Insets bottom="20" left="20" right="20" top="20" />
+                  </padding>
+                  <VBox.margin>
+                     <Insets top="3.0" />
+                  </VBox.margin>
+               </GridPane>
+
+            </VBox>
+         </content>
+      </ScrollPane>
+      <Pane layoutX="-28.0" prefHeight="64.0" prefWidth="1368.0" style="-fx-background-color: D4A66A;">
+         <children>
+            <Button layoutX="356.0" layoutY="17.0" mnemonicParsing="false" onAction="#irGuardias" prefHeight="31.0" prefWidth="85.0" style="-fx-background-color: D4A66A;" text="Guardias">
+               <font>
+                  <Font size="15.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button layoutX="477.0" layoutY="16.0" mnemonicParsing="false" onAction="#irServicio" prefHeight="31.0" prefWidth="85.0" style="-fx-background-color: D4A66A;" text="Servicios">
+               <font>
+                  <Font size="15.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button layoutX="607.0" layoutY="16.0" mnemonicParsing="false" onAction="#mostrarAlertas" prefHeight="31.0" prefWidth="68.0" style="-fx-background-color: D4A66A;" text="Alertas">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Button>
+            <Button layoutX="718.0" layoutY="16.0" mnemonicParsing="false" onAction="#irReporte" prefHeight="31.0" prefWidth="85.0" style="-fx-background-color: D4A66A;" text="Reportes">
+               <font>
+                  <Font size="15.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button layoutX="1209.0" layoutY="17.0" mnemonicParsing="false" onAction="#cerrarSesion" prefHeight="30.0" prefWidth="137.0" style="-fx-background-radius: 3; -fx-background-color: #000000;" text="Cerrar sesión " textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <ImageView fx:id="imgLogo" fitHeight="58.0" fitWidth="56.0" layoutX="60.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/logo.png" />
+               </image>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </ImageView>
+            <Label layoutX="117.0" layoutY="11.0" prefHeight="35.0" prefWidth="137.0" text="OfiGuard">
+               <font>
+                  <Font size="29.0" />
+               </font>
+            </Label>
+            <ImageView fitHeight="43.0" fitWidth="44.0" layoutX="912.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/person_100dp_1F1F1F_FILL0_wght400_GRAD0_opsz48.png" />
+               </image>
+            </ImageView>
+            <Label fx:id="nombreAdmin" layoutX="967.0" layoutY="19.0" prefHeight="27.0" prefWidth="232.0" text=" Administrador">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+      <Pane layoutY="720.0" prefHeight="51.0" prefWidth="1340.0" style="-fx-background-color: #ffffff;">
+         <children>
+            <Label layoutX="618.0" layoutY="17.0" text="OfiGuard · SEPECSA" />
+         </children>
+      </Pane>
+   </children>
+</AnchorPane>

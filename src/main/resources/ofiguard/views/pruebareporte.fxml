@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="768.0" prefWidth="1336.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ofiguard.Controllers.EditarReporteController">
+
+    <children>
+
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutX="0" layoutY="64.0" prefHeight="704.0" prefWidth="1336.0" vbarPolicy="AS_NEEDED">
+            <content>
+                <VBox alignment="TOP_CENTER" prefHeight="768.0" prefWidth="1336.0" spacing="20.0" style="-fx-padding: 20;">
+                    <Label layoutX="310.0" layoutY="118.0" style="-fx-font-size: 28; -fx-font-weight: bold;" text="Editar Reporte">
+                        <VBox.margin>
+                            <Insets right="930.0" top="30.0" />
+                        </VBox.margin></Label>
+                    <ImageView fx:id="imagenBoton" fitHeight="36.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                        <VBox.margin>
+                            <Insets right="1170.0" top="-54.0" />
+                        </VBox.margin>
+                        <image>
+                            <Image url="@../images/arrow_back_50dp_1F1F1F_FILL0_wght400_GRAD0_opsz48.png" />
+                        </image>
+                    </ImageView>
+
+                    <VBox maxWidth="1200" prefHeight="569.0" prefWidth="1200.0" spacing="20.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-padding: 20;">
+                        <Label style="-fx-font-size: 19; -fx-font-weight: bold;" text="Información" />
+
+                        <HBox spacing="10">
+                            <Label style="-fx-font-size: 17;" text="Guardia:" />
+                            <ComboBox fx:id="cbGuardias" prefHeight="40" prefWidth="291" style="-fx-background-color: #ffffff; -fx-border-color: #cccccc; -fx-background-radius: 7; -fx-border-radius: 7;">
+                                <cursor>
+                                    <Cursor fx:constant="HAND" />
+                                </cursor></ComboBox>
+                        </HBox>
+
+                        <HBox spacing="10">
+                            <Label style="-fx-font-size: 17;" text="Fecha:" />
+                            <DatePicker fx:id="dpFecha" prefHeight="40" prefWidth="210" style="-fx-background-color: #ffffff; -fx-border-color: #cccccc; -fx-background-radius: 7; -fx-border-radius: 7;" />
+                        </HBox>
+
+                        <VBox spacing="12" stylesheets="@../css/titledpane.css">
+                            <TitledPane expanded="true" text="Faltas Leves">
+                                <content>
+                                    <VBox fx:id="vbLeves" spacing="5" />
+                                </content>
+                                <cursor>
+                                    <Cursor fx:constant="HAND" />
+                                </cursor>
+                                <styleClass>
+                                    <String fx:value="modern-tpane" />
+                                    <String fx:value="falta-pane" />
+                                </styleClass>
+                            </TitledPane>
+
+                            <TitledPane expanded="true" text="Faltas Graves">
+                                <content>
+                                    <VBox fx:id="vbGraves" spacing="5" />
+                                </content>
+                                <cursor>
+                                    <Cursor fx:constant="HAND" />
+                                </cursor>
+                                <styleClass>
+                                    <String fx:value="modern-tpane" />
+                                    <String fx:value="guardia-pane" />
+                                </styleClass>
+                            </TitledPane>
+
+                            <TitledPane expanded="true" text="Faltas Muy Graves">
+                                <content>
+                                    <VBox fx:id="vbMuyGraves" spacing="5" />
+                                </content>
+                                <styleClass>
+                                    <String fx:value="modern-tpane" />
+                                    <String fx:value="admin-pane" />
+                                </styleClass>
+                            </TitledPane>
+                        </VBox>
+
+                        <Label style="-fx-font-size: 19; -fx-font-weight: bold;" text="Agregar nuevo reporte" />
+                        <HBox spacing="10">
+                            <ComboBox fx:id="cbTipoNuevoReporte" prefWidth="150" promptText="Tipo" style="-fx-background-color: #ffffff; -fx-border-color: #cccccc; -fx-background-radius: 7; -fx-border-radius: 7;">
+                                <cursor>
+                                    <Cursor fx:constant="HAND" />
+                                </cursor></ComboBox>
+                            <TextField fx:id="tfDescripcionNueva" prefWidth="300" promptText="Descripción" style="-fx-background-color: #ffffff; -fx-border-radius: 7; -fx-border-color: #cccccc;" stylesheets="@../css/estilos.css" />
+                            <TextField fx:id="tfObservacionesNueva" prefWidth="300" promptText="Observaciones" style="-fx-background-color: #ffffff; -fx-border-radius: 7; -fx-border-color: #cccccc;" stylesheets="@../css/estilos.css" />
+                        </HBox>
+
+                        <HBox alignment="CENTER_RIGHT" spacing="20">
+                            <Button onAction="#cancelar" prefHeight="37.0" prefWidth="147" style="-fx-background-radius: 10; -fx-background-color: #CF9951; -fx-text-fill: white;" text="Cancelar">
+                                <font>
+                                    <Font size="16.0" />
+                                </font>
+                                <cursor>
+                                    <Cursor fx:constant="HAND" />
+                                </cursor></Button>
+                            <Button onAction="#editarReporte" prefHeight="37.0" prefWidth="147" style="-fx-background-radius: 10; -fx-background-color: #6AC64B; -fx-text-fill: white;" text="Guardar">
+                                <font>
+                                    <Font size="16.0" />
+                                </font>
+                                <cursor>
+                                    <Cursor fx:constant="HAND" />
+                                </cursor></Button>
+                        </HBox>
+                        <VBox.margin>
+                            <Insets top="3.0" />
+                        </VBox.margin>
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+        <Pane layoutX="-28.0" prefHeight="64.0" prefWidth="1368.0" style="-fx-background-color: D4A66A;">
+            <children>
+                <Button layoutX="356.0" layoutY="17.0" mnemonicParsing="false" onAction="#irHome" prefHeight="31.0" prefWidth="85.0" style="-fx-background-color: D4A66A;" text="Inicio">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                    <cursor>
+                        <Cursor fx:constant="HAND" />
+                    </cursor>
+                </Button>
+                <Button layoutX="477.0" layoutY="16.0" mnemonicParsing="false" onAction="#irServicio" prefHeight="31.0" prefWidth="85.0" style="-fx-background-color: D4A66A;" text="Servicios">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                    <cursor>
+                        <Cursor fx:constant="HAND" />
+                    </cursor>
+                </Button>
+                <Button layoutX="607.0" layoutY="16.0" mnemonicParsing="false" onAction="#mostrarAlertas" prefHeight="31.0" prefWidth="68.0" style="-fx-background-color: D4A66A;" text="Alertas">
+                    <cursor>
+                        <Cursor fx:constant="HAND" />
+                    </cursor>
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Button>
+                <Button layoutX="718.0" layoutY="16.0" mnemonicParsing="false" onAction="#irReporte" prefHeight="31.0" prefWidth="85.0" style="-fx-background-color: D4A66A;" text="Reportes">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                    <cursor>
+                        <Cursor fx:constant="HAND" />
+                    </cursor>
+                </Button>
+                <Button layoutX="1209.0" layoutY="17.0" mnemonicParsing="false" onAction="#cerrarSesion" prefHeight="30.0" prefWidth="137.0" style="-fx-background-radius: 3; -fx-background-color: #000000;" text="Cerrar sesión " textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                    <cursor>
+                        <Cursor fx:constant="HAND" />
+                    </cursor>
+                </Button>
+                <ImageView fx:id="imagenBoton1" fitHeight="58.0" fitWidth="56.0" layoutX="60.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/logo.png" />
+                    </image>
+                    <cursor>
+                        <Cursor fx:constant="HAND" />
+                    </cursor>
+                </ImageView>
+                <Label layoutX="117.0" layoutY="11.0" prefHeight="35.0" prefWidth="137.0" text="OfiGuard">
+                    <font>
+                        <Font size="29.0" />
+                    </font>
+                    <cursor>
+                        <Cursor fx:constant="HAND" />
+                    </cursor>
+                </Label>
+                <ImageView fitHeight="43.0" fitWidth="44.0" layoutX="912.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/person_100dp_1F1F1F_FILL0_wght400_GRAD0_opsz48.png" />
+                    </image>
+                </ImageView>
+                <Label fx:id="nombreAdmin" layoutX="967.0" layoutY="19.0" prefHeight="27.0" prefWidth="232.0" text=" Administrador">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Label>
+            </children>
+        </Pane>
+    </children>
+</AnchorPane>

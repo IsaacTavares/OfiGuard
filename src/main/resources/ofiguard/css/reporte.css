@@ -1,0 +1,57 @@
+.guardia-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e6e6e6;
+    -fx-padding: 12;
+}
+
+.guardia-nombre {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.guardia-total {
+    -fx-text-fill: #666666;
+    -fx-padding: 0 0 12 0;
+    -fx-font-size: 14px;
+}
+
+.btn-ver {
+    -fx-background-color: #3057FF;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+
+}
+
+.btn-alta {
+    -fx-background-color: #D4A66A;
+    -fx-text-fill: black;
+    -fx-background-radius: 4;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+
+}
+
+#btnCancelar:hover,
+#btnCancelar:armed {
+    -fx-background-color: #CF9951;
+    -fx-text-fill: white;
+    -fx-effect: none;
+    -fx-background-insets: 0;
+    -fx-padding: 8 15 8 15; /* mismo padding que en reposo */
+}
+
+#btnGuardar:hover,
+#btnGuardar:armed {
+    -fx-background-color: #6AC64B;
+    -fx-text-fill: white;
+    -fx-effect: none;
+    -fx-background-insets: 0;
+    -fx-padding: 8 15 8 15;
+}
+
